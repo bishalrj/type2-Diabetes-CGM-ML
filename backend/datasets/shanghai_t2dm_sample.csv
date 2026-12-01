@@ -1,0 +1,5 @@
+Patient Number,Date,CGM (mg / dl),Age (years),"Gender (Female=1, Male=2)",BMI (kg/m2),HbA1c (%),Fasting Plasma Glucose (mg/dl),2-hour Postprandial Plasma Glucose (mg/dl),HOMA-IR,Duration of Diabetes (years),Diagnosis
+SH_DEMO_1001,2022-01-10 08:00:00,154.0,56,2,27.4,7.8,148.0,232.0,3.8,4.0,T2DM
+SH_DEMO_1001,2022-01-10 08:15:00,168.0,56,2,,,,,,,T2DM
+SH_DEMO_1002,2022-01-10 08:00:00,108.0,44,1,24.1,5.9,106.0,,2.1,0.0,Prediabetes
+SH_DEMO_1003,2022-01-10 08:00:00,92.0,38,1,21.8,5.2,89.0,114.0,,0.0,Normal

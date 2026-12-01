@@ -1,0 +1,221 @@
+{
+  "model_version": "v1.0.0",
+  "trained_at": "2026-12-01T07:45:28.034745+00:00",
+  "random_seed": 42,
+  "selected_model_key": "random_forest",
+  "background_data_path": "artifacts\\models\\v1.0.0\\background_data.joblib",
+  "selection_criterion": "Clinical composite score: 0.30*ROC_AUC + 0.25*PR_AUC + 0.25*Sensitivity + 0.15*F1 + 0.05*(1 - Brier_Score)",
+  "dataset": {
+    "dataset_name": "SyntheticCrossSectionalCGMBenchmark",
+    "dataset_version": "synthetic-benchmark-seed42-n120",
+    "study_design": "cross_sectional_synthetic_benchmark",
+    "prediction_scope": "classification_of_existing_glycemic_status_benchmark_only",
+    "positive_label_definition": "Synthetic benchmark dysglycemia profile (prediabetic / early T2DM)",
+    "negative_label_definition": "Synthetic benchmark normoglycemic profile",
+    "n_subjects_total": 120,
+    "n_subjects_train": 90,
+    "n_subjects_test": 30,
+    "n_windows_total": 785,
+    "n_windows_train": 580,
+    "n_windows_test": 205,
+    "positive_rate_test": 0.4878
+  },
+  "feature_names": [
+    "mean_glucose",
+    "median_glucose",
+    "min_glucose",
+    "max_glucose",
+    "std_glucose",
+    "cv_glucose",
+    "p10_glucose",
+    "p25_glucose",
+    "p75_glucose",
+    "p90_glucose",
+    "iqr_glucose",
+    "morning_mean_glucose",
+    "afternoon_evening_mean_glucose",
+    "nighttime_mean_glucose",
+    "overnight_glucose_std",
+    "overnight_glucose_cv",
+    "day_night_mean_diff",
+    "hourly_pattern_std",
+    "glucose_trend_slope_mg_dl_per_hr",
+    "mean_abs_roc_mg_dl_per_min",
+    "max_abs_roc_mg_dl_per_min",
+    "glucose_excursions_per_day",
+    "mage_approx",
+    "tir_70_180_pct",
+    "tight_tir_70_140_pct",
+    "tar_above_180_pct",
+    "tar_level1_181_250_pct",
+    "tar_level2_above_250_pct",
+    "tbr_below_70_pct",
+    "tbr_level1_54_69_pct",
+    "tbr_level2_below_54_pct",
+    "gmi_percent",
+    "j_index",
+    "lbgi",
+    "hbgi",
+    "coverage_pct",
+    "missing_data_pct",
+    "gap_count",
+    "has_morning_data",
+    "has_nighttime_data",
+    "w7d_available",
+    "w7d_coverage_pct",
+    "w7d_mean_glucose",
+    "w7d_cv_glucose",
+    "w7d_tir_70_180_pct",
+    "w7d_tight_tir_70_140_pct",
+    "w7d_tar_above_180_pct",
+    "w7d_overnight_glucose_std",
+    "w7d_glucose_excursions_per_day",
+    "w7d_hbgi",
+    "age",
+    "bmi",
+    "hba1c_percent",
+    "systolic_bp",
+    "diastolic_bp",
+    "family_history_diabetes",
+    "hypertension_history",
+    "gestational_diabetes_history",
+    "fasting_glucose_mg_dl",
+    "clinical_features_present_count"
+  ],
+  "models": {
+    "logistic_regression": {
+      "display_name": "Logistic Regression",
+      "metrics": {
+        "accuracy": 0.9171,
+        "precision": 0.8547,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "f1_score": 0.9217,
+        "roc_auc": 0.998,
+        "pr_auc": 0.998,
+        "specificity": 0.8381,
+        "brier_score": 0.0681,
+        "confusion_matrix": [
+          [
+            88,
+            17
+          ],
+          [
+            0,
+            100
+          ]
+        ],
+        "clinical_composite_score": 0.9837
+      },
+      "cv_summary": {
+        "cv_splits": 5,
+        "best_cv_roc_auc": 0.9871,
+        "best_params": {
+          "clf__C": 5.0
+        }
+      },
+      "hyperparameters": {
+        "clf__C": 5.0
+      },
+      "artifact_path": "artifacts\\models\\v1.0.0\\t2d_cgm_logistic_regression.joblib",
+      "is_selected": false
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "metrics": {
+        "accuracy": 0.9951,
+        "precision": 0.9901,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "f1_score": 0.995,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "specificity": 0.9905,
+        "brier_score": 0.04,
+        "confusion_matrix": [
+          [
+            104,
+            1
+          ],
+          [
+            0,
+            100
+          ]
+        ],
+        "clinical_composite_score": 0.9973
+      },
+      "cv_summary": {
+        "cv_splits": 5,
+        "best_cv_roc_auc": 0.9747,
+        "best_params": {
+          "clf__max_depth": null,
+          "clf__min_samples_leaf": 5,
+          "clf__n_estimators": 120
+        }
+      },
+      "hyperparameters": {
+        "clf__max_depth": null,
+        "clf__min_samples_leaf": 5,
+        "clf__n_estimators": 120
+      },
+      "artifact_path": "artifacts\\models\\v1.0.0\\t2d_cgm_random_forest.joblib",
+      "is_selected": true
+    },
+    "xgboost": {
+      "display_name": "XGBoost",
+      "metrics": {
+        "accuracy": 0.9707,
+        "precision": 0.9434,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "f1_score": 0.9709,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "specificity": 0.9429,
+        "brier_score": 0.0225,
+        "confusion_matrix": [
+          [
+            99,
+            6
+          ],
+          [
+            0,
+            100
+          ]
+        ],
+        "clinical_composite_score": 0.9945
+      },
+      "cv_summary": {
+        "cv_splits": 5,
+        "best_cv_roc_auc": 0.9879,
+        "best_params": {
+          "clf__learning_rate": 0.1,
+          "clf__max_depth": 3,
+          "clf__n_estimators": 200,
+          "clf__subsample": 1.0
+        }
+      },
+      "hyperparameters": {
+        "clf__learning_rate": 0.1,
+        "clf__max_depth": 3,
+        "clf__n_estimators": 200,
+        "clf__subsample": 1.0
+      },
+      "artifact_path": "artifacts\\models\\v1.0.0\\t2d_cgm_xgboost.joblib",
+      "is_selected": false
+    }
+  },
+  "plots": {
+    "roc_curves": "artifacts\\evaluation\\v1.0.0\\roc_curves.png",
+    "pr_curves": "artifacts\\evaluation\\v1.0.0\\pr_curves.png",
+    "confusion_matrices": "artifacts\\evaluation\\v1.0.0\\confusion_matrices.png",
+    "feature_importance_logistic_regression": "artifacts\\evaluation\\v1.0.0\\feature_importance_logistic_regression.png",
+    "feature_importance_random_forest": "artifacts\\evaluation\\v1.0.0\\feature_importance_random_forest.png",
+    "feature_importance_xgboost": "artifacts\\evaluation\\v1.0.0\\feature_importance_xgboost.png",
+    "model_comparison": "artifacts\\evaluation\\v1.0.0\\model_comparison.png"
+  },
+  "research_constraints": {
+    "cgm_diagnosis_notice": "A CGM stream alone does not establish a Type-2 Diabetes diagnosis; clinical confirmation (HbA1c, fasting plasma glucose, OGTT) is required.",
+    "study_design_notice": "Models trained on cross-sectional cohorts classify existing glycemic/diagnostic status rather than prospectively predicting future diabetes incidence."
+  }
+}

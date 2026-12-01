@@ -1,0 +1,34 @@
+{
+  "dataset_name": "ShanghaiT2DM",
+  "description": "Shanghai Type-2 Diabetes CGM & Clinical Summary dataset mapping",
+  "patient_id_column": "Patient Number",
+  "timestamp_column": "Date",
+  "cgm_glucose_column": "CGM (mg / dl)",
+  "cgm_unit": "mg/dL",
+  "source_device": "FreeStyle Libre (ShanghaiT2DM)",
+  "age_column": "Age (years)",
+  "sex_column": "Gender (Female=1, Male=2)",
+  "clinical_column_map": {
+    "BMI (kg/m2)": "bmi",
+    "HbA1c (%)": "hba1c_percent",
+    "Fasting Plasma Glucose (mg/dl)": "fasting_glucose_mg_dl",
+    "2-hour Postprandial Plasma Glucose (mg/dl)": "postprandial_2h_glucose_mg_dl",
+    "HOMA-IR": "homa_ir",
+    "Duration of Diabetes (years)": "diabetes_duration_years"
+  },
+  "clinical_units": {},
+  "diagnosis_column": "Diagnosis",
+  "label_value_map": {
+    "T2DM": "T2DM",
+    "Prediabetes": "Prediabetes",
+    "Normal": "Normal"
+  },
+  "label_definitions": {
+    "T2DM": "Clinically confirmed Type-2 Diabetes Mellitus (ShanghaiT2DM cohort WHO/ADA criteria).",
+    "Prediabetes": "Impaired Glucose Tolerance / Impaired Fasting Glucose confirmed in cohort metadata.",
+    "Normal": "Normoglycemic control participant confirmed in cohort metadata."
+  },
+  "default_label_definition": "Confirmed clinical cohort label from ShanghaiT2DM dataset.",
+  "is_confirmed_clinical_dataset": true,
+  "is_simulated_source": false
+}

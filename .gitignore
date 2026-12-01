@@ -1,0 +1,17 @@
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+**/.pytest_cache/
+.env
+**/.env
+.env.local
+**/.env.local
+*.db
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+backend/artifacts/xai/
